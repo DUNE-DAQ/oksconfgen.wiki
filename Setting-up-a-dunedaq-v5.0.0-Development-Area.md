@@ -52,6 +52,12 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/listrev.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/oksconfgen.git -b develop
             git clone https://github.com/DUNE-DAQ/oksdbinterfaces.git -b develop
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/OKS
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b feature/OKS
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b feature/OKS
+            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b feature/OKS
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b feature/OKS
+            git clone https://github.com/DUNE-DAQ/dpdklibs.git -b feature/OKS
             cd ..
         fi
 
