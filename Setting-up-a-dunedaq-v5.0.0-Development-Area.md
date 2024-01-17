@@ -83,6 +83,117 @@ Reference links:
    * `dbt-build`  # if needed
    * `dbt-workarea-env`  # if needed
 
+### Running the `test-session` example configuration from `appdal`
+
+1. We still need a configuration "boot.json" file to instantiate applications in NanoRC. Create a configuration directory (e.g. `test_config`) and create a boot.json:
+   ```JSON
+   {
+    "apps": {
+         "ru-1": {
+            "exec": "daq_application_ssh",
+            "host": "local",
+            "port": 3333
+         },
+         "df-01": {
+            "exec": "daq_application_ssh",
+            "host": "local",
+            "port": 3334
+         },
+         "dfo-01": {
+            "exec": "daq_application_ssh",
+            "host": "local",
+            "port": 3335
+        }
+    },
+    "env": {
+        "DUNEDAQ_ERS_DEBUG_LEVEL": "getenv_ifset",
+        "DUNEDAQ_ERS_ERROR": "erstrace,throttle,lstdout",
+        "DUNEDAQ_ERS_FATAL": "erstrace,lstdout",
+        "DUNEDAQ_ERS_INFO": "erstrace,throttle,lstdout",
+        "DUNEDAQ_ERS_VERBOSITY_LEVEL": "getenv:1",
+        "DUNEDAQ_ERS_WARNING": "erstrace,throttle,lstdout"
+    },
+    "exec": {
+        "consvc_ssh": {
+            "args": [
+                "--bind=0.0.0.0:{APP_PORT}",
+                "--workers=1",
+                "--worker-class=gthread",
+                "--threads=2",
+                "--timeout=0",
+                "--pid={APP_NAME}_{APP_PORT}.pid",
+                "connection-service.connection-flask:app"
+            ],
+            "cmd": "gunicorn",
+            "env": {
+                "CONNECTION_FLASK_DEBUG": "getenv:2",
+                "PATH": "getenv",
+                "PYTHONPATH": "getenv"
+            }
+        },
+        "daq_application_ssh": {
+            "args": [
+                "--name",
+                "{APP_NAME}",
+                "-c",
+                "{CMD_FAC}",
+                "-i",
+                "{INFO_SVC}",
+                "--configurationService",
+                "oksconfig:test/config/test-session.data.xml"
+            ],
+            "cmd": "daq_application",
+            "comment": "Application profile using PATH variables (lower start time)",
+            "env": {
+                "CET_PLUGIN_PATH": "getenv",
+                "CMD_FAC": "rest://localhost:{APP_PORT}",
+                "CONNECTION_SERVER": "localhost",
+                "DETCHANNELMAPS_SHARE": "getenv",
+                "DUNEDAQ_SHARE_PATH": "getenv",
+                "INFO_SVC": "file://info_{APP_NAME}_{APP_PORT}.json",
+                "LD_LIBRARY_PATH": "getenv",
+                "PATH": "getenv",
+                "TIMING_SHARE": "getenv",
+                "TRACE_FILE": "getenv:/tmp/trace_buffer_{APP_HOST}_{DUNEDAQ_PARTITION}"
+            }
+        }
+    },
+    "external_connections": [],
+    "hosts-ctrl": {
+        "connectionservice": "localhost",
+        "local": "localhost"
+    },
+    "hosts-data": {
+        "local": "localhost"
+    },
+    "response_listener": {
+        "port": 56789
+    },
+    "services": {
+        "connectionservice": {
+            "exec": "consvc_ssh",
+            "host": "connectionservice",
+            "port": 15000,
+            "update-env": {
+                "CONNECTION_PORT": "{APP_PORT}"
+            }
+        }
+    }
+   }
+   ```
+
+   A few notes on the sample file shown above:  
+   * Since this is a pre-generated boot.json, it defaults to starting the Connectivity Service on port 15000.  
+   * This configuration starts the ru-1, df-01, and dfo-01 apps defined in the OKS database
+   * The OKS "database" file is in `sourcecode/appdal/test/config` and contains the rest of the configuration information.
+   * You can test the SmartDaqApplication generation of modules and connections using `generate_modules_test test-session <app_name> sourcecode/appdal/test/config/test-session.data.xml`, where <app_name> is one of ru-1, df-01, or dfo-01
+
+1. `nanorc --partition-number <num> <config name> test-session boot conf start_run <run number> wait 60 stop_run scrap terminate`
+   * e.g. `nanorc --partition-number 2 test_config test-session boot conf start_run 111 wait 60 stop_run scrap terminate`
+   * or, you can simply invoke `nanorc --partition-number 2 test_config test-session` by itself and input the commands individually
+   * Note that the session name "test-session" refers to the OKS configuration database https://github.com/DUNE-DAQ/appdal/blob/eflumerf/DFApplication/test/config/test-session.data.xml
+
+
 ### Running the `listrev` example
 
 1. We still need a configuration "boot.json" file to instantiate applications. Create a configuration directory (e.g. `listrev_test`) and create a boot.json:
