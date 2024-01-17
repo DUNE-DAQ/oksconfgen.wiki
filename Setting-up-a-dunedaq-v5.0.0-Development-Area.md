@@ -195,6 +195,17 @@ Reference links:
    * or, you can simply invoke `nanorc --partition-number 2 test_config test-session` by itself and input the commands individually
    * Note that the session name "test-session" refers to the OKS configuration database https://github.com/DUNE-DAQ/appdal/blob/eflumerf/DFApplication/test/config/test-session.data.xml
 
+### The `test-session` Example Configuration (And setting up your own)
+
+* The current example configuration is here: https://github.com/DUNE-DAQ/appdal/blob/eflumerf/DFApplication/test/config/test-session.data.xml
+* It consists of several files
+  1. `test-session.data.xml` is the main entry point for this configuration; it includes the other data files and defines the high-level objects like the Session, the DetectorConfig, and some of the Service entries.
+  1. `fsm.data.xml` defines the state machine and the supported transition commands
+  1. `hosts.data.xml` defines the hosts and processing resources
+  1. `dummy-readoutmap.data.xml` defines the "front ends" present in the configuration
+  1. `ru-segment.data.xml` defines the readout application (ru-1) and its module configurations
+  1. `df-segment.data.xml` defines the dataflow applications (df-01 and dfo-01) and their module configurations _except_
+  1. `data-store-params.data.xml` defines the output file configuration for df-01
 
 ### Running the `listrev` example
 
