@@ -59,6 +59,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b feature/OKS
+            git clone https://github.com/DUNE-DAQ/trigger.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/dpdklibs.git -b feature/OKS
             cd ..
         fi
@@ -204,6 +205,7 @@ Reference links:
   1. `ru-segment.data.xml` defines the readout application (ru-1) and its module configurations
   1. `df-segment.data.xml` defines the dataflow applications (df-01 and dfo-01) and their module configurations _except_
   1. `data-store-params.data.xml` defines the output file configuration for df-01
+  1. `trigger.data.xml` defines the trigger application (ta-1) and its module configurations
 * These files are placed in the `install/appdal/share/test/config` directory upon build (via the `daq_install()` CMake command, based on their location in `appdal/test/config`), where OKS can find them
 * To create a new configuration, we are currently limited to copying files from an existing configuration, but tools are in development to generate the readout map from an existing one.
 * XML files can be edited manually or by running `spack load dbe;dbe_main -f /path/to/file
