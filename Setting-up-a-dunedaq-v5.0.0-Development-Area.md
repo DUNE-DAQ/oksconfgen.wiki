@@ -80,9 +80,11 @@ Reference links:
 
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
-   * `source ./env.sh`
-   * `dbt-build`  # if needed
-   * `dbt-workarea-env`  # if needed
+   ```
+   source ./env.sh
+   dbt-build  # if needed
+   dbt-workarea-env  # if needed
+   ```
 
 ### Running the `test-session` example configuration from `appdal`
 
