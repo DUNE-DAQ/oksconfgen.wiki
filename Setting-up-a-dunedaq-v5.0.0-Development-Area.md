@@ -87,7 +87,8 @@ Reference links:
 ### Running the `test-session` example configuration from `appdal`
 
 1. We still need a configuration "boot.json" file to instantiate applications in NanoRC. Create a configuration directory (e.g. `test_config`) and create a link to the sample boot.json:
-   `cd test_config && ln -s ../sourcecode/appdal/test/boot.json && cd ..`
+
+   `mkdir test_config && cd test_config && ln -s ../sourcecode/appdal/test/boot.json && cd ..`
 
    A few notes on the sample file:  
    * Since this is a pre-generated boot.json, it defaults to starting the Connectivity Service on port 15000.  
