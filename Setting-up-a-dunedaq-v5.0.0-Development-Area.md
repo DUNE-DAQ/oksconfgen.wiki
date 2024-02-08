@@ -1,5 +1,5 @@
 ## Setting up a dunedaq v5.0.0 Development Area
-05-Feb-2024 - Work in progress (the following steps have been verified to work)
+08-Feb-2024 - Work in progress (the following steps have been verified to work)
 (Thanks to Kurt for making a wonderful "getting started" template)
 
 :warning: :construction: At the moment, this system is in EARLY DEVELOPMENT, and you may experience issues! 🚧 :warning:
@@ -29,7 +29,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -c -n NAFD24-02-05 <work_dir>  # NFD24-02-05 for SL7/CS8
+      dbt-create -c -n NAFD24-02-08 <work_dir>  # NFD24-02-08 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -86,108 +86,14 @@ Reference links:
 
 ### Running the `test-session` example configuration from `appdal`
 
-1. We still need a configuration "boot.json" file to instantiate applications in NanoRC. Create a configuration directory (e.g. `test_config`) and create a boot.json:
-   ```JSON
-   {
-    "apps": {
-         "ru-1": {
-            "exec": "daq_application_ssh",
-            "host": "local",
-            "port": 3333
-         },
-         "df-01": {
-            "exec": "daq_application_ssh",
-            "host": "local",
-            "port": 3334
-         },
-         "dfo-01": {
-            "exec": "daq_application_ssh",
-            "host": "local",
-            "port": 3335
-        }
-    },
-    "env": {
-        "DUNEDAQ_ERS_DEBUG_LEVEL": "getenv_ifset",
-        "DUNEDAQ_ERS_ERROR": "erstrace,throttle,lstdout",
-        "DUNEDAQ_ERS_FATAL": "erstrace,lstdout",
-        "DUNEDAQ_ERS_INFO": "erstrace,throttle,lstdout",
-        "DUNEDAQ_ERS_VERBOSITY_LEVEL": "getenv:1",
-        "DUNEDAQ_ERS_WARNING": "erstrace,throttle,lstdout"
-    },
-    "exec": {
-        "consvc_ssh": {
-            "args": [
-                "--bind=0.0.0.0:{APP_PORT}",
-                "--workers=1",
-                "--worker-class=gthread",
-                "--threads=2",
-                "--timeout=0",
-                "--pid={APP_NAME}_{APP_PORT}.pid",
-                "connection-service.connection-flask:app"
-            ],
-            "cmd": "gunicorn",
-            "env": {
-                "CONNECTION_FLASK_DEBUG": "getenv:2",
-                "PATH": "getenv",
-                "PYTHONPATH": "getenv"
-            }
-        },
-        "daq_application_ssh": {
-            "args": [
-                "--name",
-                "{APP_NAME}",
-                "-c",
-                "{CMD_FAC}",
-                "-i",
-                "{INFO_SVC}",
-                "--configurationService",
-                "oksconfig:test/config/test-session.data.xml"
-            ],
-            "cmd": "daq_application",
-            "comment": "Application profile using PATH variables (lower start time)",
-            "env": {
-                "CET_PLUGIN_PATH": "getenv",
-                "CMD_FAC": "rest://localhost:{APP_PORT}",
-                "CONNECTION_SERVER": "localhost",
-                "DETCHANNELMAPS_SHARE": "getenv",
-                "DUNEDAQ_SHARE_PATH": "getenv",
-                "INFO_SVC": "file://info_{APP_NAME}_{APP_PORT}.json",
-                "LD_LIBRARY_PATH": "getenv",
-                "PATH": "getenv",
-                "TIMING_SHARE": "getenv",
-                "TRACE_FILE": "getenv:/tmp/trace_buffer_{APP_HOST}_{DUNEDAQ_PARTITION}"
-            }
-        }
-    },
-    "external_connections": [],
-    "hosts-ctrl": {
-        "connectionservice": "localhost",
-        "local": "localhost"
-    },
-    "hosts-data": {
-        "local": "localhost"
-    },
-    "response_listener": {
-        "port": 56789
-    },
-    "services": {
-        "connectionservice": {
-            "exec": "consvc_ssh",
-            "host": "connectionservice",
-            "port": 15000,
-            "update-env": {
-                "CONNECTION_PORT": "{APP_PORT}"
-            }
-        }
-    }
-   }
-   ```
+1. We still need a configuration "boot.json" file to instantiate applications in NanoRC. Create a configuration directory (e.g. `test_config`) and create a link to the sample boot.json:
+   `cd test_config && ln -s ../sourcecode/appdal/test/boot.json && cd ..`
 
-   A few notes on the sample file shown above:  
+   A few notes on the sample file:  
    * Since this is a pre-generated boot.json, it defaults to starting the Connectivity Service on port 15000.  
-   * This configuration starts the ru-1, df-01, and dfo-01 apps defined in the OKS database
+   * This configuration starts the ru-01, ru-02, ru-03, df-01, df-02, df-03, dfo-01, and ta-01 apps defined in the OKS database
    * The OKS "database" file is in `sourcecode/appdal/test/config` and contains the rest of the configuration information.
-   * You can test the SmartDaqApplication generation of modules and connections using `generate_modules_test test-session <app_name> sourcecode/appdal/test/config/test-session.data.xml`, where <app_name> is one of ru-1, df-01, or dfo-01
+   * You can test the SmartDaqApplication generation of modules and connections using `generate_modules_test test-session <app_name> sourcecode/appdal/test/config/test-session.data.xml`, where <app_name> is one of the defined SmartDaqApplications in the configuration
 
 1. `nanorc --partition-number <num> <config name> test-session boot conf start_run <run number> wait 60 stop_run scrap terminate`
    * e.g. `nanorc --partition-number 2 test_config test-session boot conf start_run 111 wait 60 stop_run scrap terminate`
@@ -202,10 +108,11 @@ Reference links:
   1. `fsm.data.xml` defines the state machine and the supported transition commands
   1. `hosts.data.xml` defines the hosts and processing resources
   1. `dummy-readoutmap.data.xml` defines the "front ends" present in the configuration
-  1. `ru-segment.data.xml` defines the readout application (ru-1) and its module configurations
-  1. `df-segment.data.xml` defines the dataflow applications (df-01 and dfo-01) and their module configurations _except_
-  1. `data-store-params.data.xml` defines the output file configuration for df-01
-  1. `trigger.data.xml` defines the trigger application (ta-1) and its module configurations
+  1. `ru-segment.data.xml` defines the readout applications (ru-01, ru-02, ru-03)
+  1. `df-segment.data.xml` defines the dataflow applications (df-01, df-02, df-03 and dfo-01) and their module configurations _except_
+  1. `data-store-params.data.xml` defines the output file configuration for the dataflow apps
+  1. `trigger-segment.data.xml` defines the trigger application (ta-01) and its module configurations
+  1.
 * These files are placed in the `install/appdal/share/test/config` directory upon build (via the `daq_install()` CMake command, based on their location in `appdal/test/config`), where OKS can find them
 * To create a new configuration, we are currently limited to copying files from an existing configuration, but tools are in development to generate the readout map from an existing one.
 * XML files can be edited manually or by running `spack load dbe;dbe_main -f /path/to/file
