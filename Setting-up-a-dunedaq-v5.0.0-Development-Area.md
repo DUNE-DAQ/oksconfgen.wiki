@@ -123,7 +123,7 @@ Reference links:
   1. `moduleconfs.data.xml` contains DAQ Module configuration objects for readout, dataflow, and trigger
 * These files are placed in the `install/appdal/share/test/config` directory upon build (via the `daq_install()` CMake command, based on their location in `appdal/test/config`), where OKS can find them
 * To create a new configuration, we are currently limited to copying files from an existing configuration, but tools are in development to generate the readout map from an existing one.
-* XML files can be edited manually or by running `spack load dbe;dbe_main -f /path/to/file
+* XML files can be edited manually or by running `spack load dbe;dbe_main -f /path/to/file`
   * Note the the DBE editor will read/modify included files from the install directory, so they may have to be copied back to the source directory
 
 ### Running the `listrev` example
