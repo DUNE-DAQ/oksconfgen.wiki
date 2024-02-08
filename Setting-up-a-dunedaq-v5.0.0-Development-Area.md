@@ -102,8 +102,8 @@ Reference links:
    * The OKS "database" file is in `sourcecode/appdal/test/config` and contains the rest of the configuration information.
    * You can test the SmartDaqApplication generation of modules and connections using `generate_modules_test test-session <app_name> sourcecode/appdal/test/config/test-session.data.xml`, where <app_name> is one of the defined SmartDaqApplications in the configuration
 
-1. `nanorc --partition-number <num> <config name> test-session boot conf start_run <run number> wait 60 stop_run scrap terminate`
-   * e.g. `nanorc --partition-number 2 test_config test-session boot conf start_run 111 wait 60 stop_run scrap terminate`
+1. `nanorc --partition-number <num> <config name> test-session boot conf wait 10 start_run <run number> wait 60 stop_run scrap terminate`
+   * e.g. `nanorc --partition-number 2 test_config test-session boot conf wait 10 start_run 111 wait 60 stop_run scrap terminate`
    * or, you can simply invoke `nanorc --partition-number 2 test_config test-session` by itself and input the commands individually
    * Note that the session name "test-session" refers to the OKS configuration database https://github.com/DUNE-DAQ/appdal/blob/eflumerf/DFApplication/test/config/test-session.data.xml
 
