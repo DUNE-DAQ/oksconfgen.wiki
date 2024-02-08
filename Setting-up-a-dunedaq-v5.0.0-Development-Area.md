@@ -110,16 +110,17 @@ Reference links:
 ### The `test-session` Example Configuration (And setting up your own)
 
 * The current example configuration is here: https://github.com/DUNE-DAQ/appdal/blob/eflumerf/DFApplication/test/config/test-session.data.xml
-* It consists of several files
+* It consists of several files in both appdal/test/config (configuration-specific) and appdal/config/appdal (somewhat more generic)
   1. `test-session.data.xml` is the main entry point for this configuration; it includes the other data files and defines the high-level objects like the Session, the DetectorConfig, and some of the Service entries.
-  1. `fsm.data.xml` defines the state machine and the supported transition commands
   1. `hosts.data.xml` defines the hosts and processing resources
   1. `dummy-readoutmap.data.xml` defines the "front ends" present in the configuration
   1. `ru-segment.data.xml` defines the readout applications (ru-01, ru-02, ru-03)
   1. `df-segment.data.xml` defines the dataflow applications (df-01, df-02, df-03 and dfo-01) and their module configurations _except_
-  1. `data-store-params.data.xml` defines the output file configuration for the dataflow apps
   1. `trigger-segment.data.xml` defines the trigger application (ta-01) and its module configurations
-  1.
+  1. `data-store-params.data.xml` defines the output file configuration for the dataflow apps
+  1. `fsm.data.xml` defines the state machine and the supported transition commands
+  1. `connections.data.xml` defines the Network and Queue connection rules used to generate appropriate endpoints in the SmartDaqApplications
+  1. `moduleconfs.data.xml` contains DAQ Module configuration objects for readout, dataflow, and trigger
 * These files are placed in the `install/appdal/share/test/config` directory upon build (via the `daq_install()` CMake command, based on their location in `appdal/test/config`), where OKS can find them
 * To create a new configuration, we are currently limited to copying files from an existing configuration, but tools are in development to generate the readout map from an existing one.
 * XML files can be edited manually or by running `spack load dbe;dbe_main -f /path/to/file
