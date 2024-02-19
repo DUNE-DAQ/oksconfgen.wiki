@@ -66,7 +66,6 @@ Reference links:
 
         ```
 1. 💡  If you want to try out a **VERY experimental area**, with a restructured trigger flow use those packages. Also, in the **dbt-build-order.cmake** file make sure that _trigger_ is after _readoutmodules_ and before _fdreadoutlibs_. 💡 
-
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
         if [[ -d "sourcecode" ]]; then
