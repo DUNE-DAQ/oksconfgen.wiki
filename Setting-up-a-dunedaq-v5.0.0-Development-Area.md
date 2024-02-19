@@ -68,10 +68,7 @@ Reference links:
 1. 💡  If you want to try out a **VERY experimental area**, with a restructured trigger flow use those packages. Also, in the **dbt-build-order.cmake** file make sure that _trigger_ is after _fdreadoutmodules_ and before _fdreadoutlibs_. 💡 
 
 ```
-            git clone https://github.com/DUNE-DAQ/coredal.git -b develop
             git clone https://github.com/DUNE-DAQ/appdal.git -b glm/newtrig
-            git clone https://github.com/DUNE-DAQ/oksconfgen.git -b develop
-            git clone https://github.com/DUNE-DAQ/oksdbinterfaces.git -b develop
             git clone https://github.com/DUNE-DAQ/listrev.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/appfwk.git -b feature/OKS            
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/OKS
