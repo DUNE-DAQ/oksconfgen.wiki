@@ -68,17 +68,37 @@ Reference links:
 1. 💡  If you want to try out a **VERY experimental area**, with a restructured trigger flow use those packages. Also, in the **dbt-build-order.cmake** file make sure that _trigger_ is after _readoutmodules_ and before _fdreadoutlibs_. 💡 
 
 ```
-            git clone https://github.com/DUNE-DAQ/appdal.git -b glm/newtrig
-            git clone https://github.com/DUNE-DAQ/listrev.git -b feature/OKS
-            git clone https://github.com/DUNE-DAQ/appfwk.git -b feature/OKS            
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/OKS
-            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b glm/newtrig
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b feature/OKS
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b glm/newtrig
-            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b glm/newtrig
-            git clone https://github.com/DUNE-DAQ/flxlibs.git -b feature/OKS
-            git clone https://github.com/DUNE-DAQ/trigger.git -b glm/newtrig
-            git clone https://github.com/DUNE-DAQ/dpdklibs.git -b feature/OKS
+# change directory to the "sourcecode" subdir, if possible and needed
+        if [[ -d "sourcecode" ]]; then
+            cd sourcecode
+        fi
+        # double-check that we're in the correct subdir
+        current_subdir=`echo ${PWD} | xargs basename`
+        if [[ "$current_subdir" != "sourcecode" ]]; then
+            echo ""
+            echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
+        else
+            function clone_or_checkout() { 
+              if [ -d $1 ]; then
+                cd $1 && git checkout $2 && cd ..
+              else
+                git clone https://github.com/DUNE-DAQ/$1.git -b $2
+              fi
+            }
+            clone_or_checkout appdal glm/newtrig
+            clone_or_checkout listrev feature/OKS
+            clone_or_checkout appfwk feature/OKS            
+            clone_or_checkout dfmodules feature/OKS
+            clone_or_checkout readoutlibs glm/newtrig
+            clone_or_checkout readoutmodules feature/OKS
+            clone_or_checkout fdreadoutlibs glm/newtrig
+            clone_or_checkout fdreadoutmodules glm/newtrig
+            clone_or_checkout flxlibs feature/OKS
+            clone_or_checkout trigger glm/newtrig
+            clone_or_checkout dpdklibs feature/OKS
+            sed -i '/"trigger"/d;/"readoutmodules"/a \                "trigger"' dbt-build-order.cmake
+            cd ..
+        fi
 ```
 
 1. setup the work area, possibly install the latest _nanorc_ version, and build the software
