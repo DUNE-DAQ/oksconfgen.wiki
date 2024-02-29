@@ -1,5 +1,5 @@
 ## Setting up a dunedaq v5.0.0 Development Area
-19-Feb-2024 - Work in progress (the following steps have been verified to work)
+29-Feb-2024 - Work in progress (the following steps have been verified to be currently broken)
 (Thanks to Kurt for making a wonderful "getting started" template)
 
 :warning: :construction: At the moment, this system is in EARLY DEVELOPMENT, and you may experience issues! 🚧 :warning:
@@ -29,7 +29,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -c -n NFD_DEV_240219_A9 <work_dir>  # NFD_DEV_240219_C8 for SL7/CS8
+      dbt-create -c -n NFD_DEV_240229_A9 <work_dir>  # NFD_DEV_240229_C8 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -65,41 +65,6 @@ Reference links:
         fi
 
         ```
-1. 💡  If you want to try out a **VERY experimental area**, with a restructured trigger flow use those packages. Also, in the **dbt-build-order.cmake** file make sure that _trigger_ is after _readoutmodules_ and before _fdreadoutlibs_. 💡 
-    ```
-    # change directory to the "sourcecode" subdir, if possible and needed
-    if [[ -d "sourcecode" ]]; then
-        cd sourcecode
-    fi
-    # double-check that we're in the correct subdir
-    current_subdir=`echo ${PWD} | xargs basename`
-    if [[ "$current_subdir" != "sourcecode" ]]; then
-        echo ""
-        echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
-    else
-        function clone_or_checkout() { 
-            if [ -d $1 ]; then
-                cd $1 && git checkout $2 && cd ..
-            else
-                git clone https://github.com/DUNE-DAQ/$1.git -b $2
-            fi
-        }
-        clone_or_checkout appdal glm/newtrig
-        clone_or_checkout listrev feature/OKS
-        clone_or_checkout appfwk feature/OKS            
-        clone_or_checkout dfmodules feature/OKS
-        clone_or_checkout readoutlibs glm/newtrig
-        clone_or_checkout readoutmodules feature/OKS
-        clone_or_checkout fdreadoutlibs glm/newtrig
-        clone_or_checkout fdreadoutmodules glm/newtrig
-        clone_or_checkout flxlibs feature/OKS
-        clone_or_checkout trigger glm/newtrig
-        clone_or_checkout dpdklibs feature/OKS
-        sed -i '/"trigger"/d;/"readoutmodules"/a \                "trigger"' dbt-build-order.cmake
-        cd ..
-    fi
-
-    ```
 
 1. setup the work area, possibly install the latest _nanorc_ version, and build the software
    ```
