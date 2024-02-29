@@ -1,5 +1,5 @@
 ## Setting up a dunedaq v5.0.0 Development Area
-29-Feb-2024 - Work in progress (the following steps have been verified to be working)
+29-Feb-2024 - Work in progress (***the following steps have been verified to be broken in the trigger package***)
 (Thanks to Kurt for making a wonderful "getting started" template)
 
 :warning: :construction: At the moment, this system is in EARLY DEVELOPMENT, and you may experience issues! 🚧 :warning:
@@ -59,7 +59,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b feature/OKS
-            #git clone https://github.com/DUNE-DAQ/trigger.git -b feature/OKS # feature/OKS is currently broken due to readoutlibs changes
+            git clone https://github.com/DUNE-DAQ/trigger.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/dpdklibs.git -b feature/OKS
             cd ..
         fi
