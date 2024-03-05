@@ -29,7 +29,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -c -n NFD_DEV_240229_A9 <work_dir>  # NFD_DEV_240229_C8 for SL7/CS8
+      dbt-create -c -n NFD_DEV_240305_A9 <work_dir>  # NFD_DEV_240305_C8 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -47,20 +47,7 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/coredal.git -b develop
             git clone https://github.com/DUNE-DAQ/appdal.git -b develop
-            git clone https://github.com/DUNE-DAQ/oksconfgen.git -b develop
-            git clone https://github.com/DUNE-DAQ/oksdbinterfaces.git -b develop
-            git clone https://github.com/DUNE-DAQ/listrev.git -b feature/OKS
-            git clone https://github.com/DUNE-DAQ/appfwk.git -b feature/OKS            
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/OKS
-            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/OKS
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b feature/OKS
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b feature/OKS
-            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b feature/OKS
-            git clone https://github.com/DUNE-DAQ/flxlibs.git -b feature/OKS
-            git clone https://github.com/DUNE-DAQ/trigger.git -b feature/OKS
-            git clone https://github.com/DUNE-DAQ/dpdklibs.git -b feature/OKS
             cd ..
         fi
 
@@ -103,6 +90,10 @@ Reference links:
    * The OKS "database" file is in `sourcecode/appdal/test/config` and contains the rest of the configuration information.
    * You can test the SmartDaqApplication generation of modules and connections using `generate_modules_test test-session <app_name> sourcecode/appdal/test/config/test-session.data.xml`, where <app_name> is one of the defined SmartDaqApplications in the configuration
 
+1. Since the timing packages are currently not available in the nightly build you must define the environment variable TIMING_SHARE to keep nanorc happy
+   ```
+   export TIMING_SHARE=disabled
+   ```
 1. `nanorc --partition-number <num> <config name> test-session boot conf wait 10 start_run <run number> wait 60 stop_run scrap terminate`
    * e.g. `nanorc --partition-number 2 test_config test-session boot conf wait 10 start_run 111 wait 60 stop_run scrap terminate`
    * or, you can simply invoke `nanorc --partition-number 2 test_config test-session` by itself and input the commands individually
