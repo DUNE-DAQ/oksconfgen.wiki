@@ -1,5 +1,5 @@
 ## Setting up a dunedaq v5.0.0 Development Area
-29-Feb-2024 - Work in progress (***the following steps have been verified to be broken in the trigger package***)
+6-Mar-2024 - Work in progress (***the following steps have been verified to be broken in the trigger package***)
 (Thanks to Kurt for making a wonderful "getting started" template)
 
 :warning: :construction: At the moment, this system is in EARLY DEVELOPMENT, and you may experience issues! 🚧 :warning:
