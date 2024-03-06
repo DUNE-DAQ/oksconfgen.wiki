@@ -97,11 +97,11 @@ Reference links:
 1. `nanorc --partition-number <num> <config name> test-session boot conf wait 10 start_run <run number> wait 60 stop_run scrap terminate`
    * e.g. `nanorc --partition-number 2 test_config test-session boot conf wait 10 start_run 111 wait 60 stop_run scrap terminate`
    * or, you can simply invoke `nanorc --partition-number 2 test_config test-session` by itself and input the commands individually
-   * Note that the session name "test-session" refers to the OKS configuration database https://github.com/DUNE-DAQ/appdal/blob/eflumerf/DFApplication/test/config/test-session.data.xml
+   * Note that the session name "test-session" refers to the OKS configuration database https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml
 
 ### The `test-session` Example Configuration (And setting up your own)
 
-* The current example configuration is here: https://github.com/DUNE-DAQ/appdal/blob/eflumerf/DFApplication/test/config/test-session.data.xml
+* The current example configuration is here: https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml
 * It consists of several files in both appdal/test/config (configuration-specific) and appdal/config/appdal (somewhat more generic)
   1. `test-session.data.xml` is the main entry point for this configuration; it includes the other data files and defines the high-level objects like the Session, the DetectorConfig, and some of the Service entries.
   1. `hosts.data.xml` defines the hosts and processing resources
