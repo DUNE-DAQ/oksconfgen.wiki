@@ -1,8 +1,7 @@
 ## Setting up a dunedaq v5.0.0 Development Area
-6-Mar-2024 - Work in progress (***the following steps have been verified to be broken in the trigger package***)
+8-Mar-2024 - Work in progress (***the following steps have been verified to be broken in the trigger package***)
 (Thanks to Kurt for making a wonderful "getting started" template)
 
-:warning: :construction: At the moment, this system is in EARLY DEVELOPMENT, and you may experience issues! 🚧 :warning:
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -117,6 +116,17 @@ Reference links:
 * To create a new configuration, we are currently limited to copying files from an existing configuration, but tools are in development to generate the readout map from an existing one.
 * XML files can be edited manually or by running `spack load dbe;dbe_main -f /path/to/file`
   * Note the the DBE editor will read/modify included files from the install directory, so they may have to be copied back to the source directory
+
+### Running with CRP4 as example with real hardware
+1. Log into the EHN1 DAQ cluster.
+1. setup a work area with a fresh nightly (NFD_DEV_240308_A9++)
+1. Clone appdal (develop) and build it in your work area.
+1. Copy into the directory from where you want to run the directory `appdal/test/test-crp4`.
+1. Launch nanorc using the command: `nanorc ./test-crp4 crp4-oks-session`
+1. You will be able to look at monitoring metrics and errors using grafana (v5 dashboards).
+
+
+
 
 ### Running the `listrev` example
 
