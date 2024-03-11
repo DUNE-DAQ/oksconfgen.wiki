@@ -1,5 +1,5 @@
 ## Setting up a dunedaq v5.0.0 Development Area
-8-Mar-2024 - Work in progress (***the following steps have been verified to be broken in the trigger package***)
+11-Mar-2024 - Work in progress (***the following steps have been verified to be broken in the trigger package***)
 (Thanks to Kurt for making a wonderful "getting started" template)
 
 
@@ -28,7 +28,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n NFD_DEV_240306_A9 <work_dir>  # NFD_DEV_240306_C8 for SL7/CS8
+      dbt-create -n NFD_DEV_240311_A9 <work_dir>  # NFD_DEV_240311_C8 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
