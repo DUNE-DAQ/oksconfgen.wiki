@@ -4,4 +4,4 @@ The driving feature of v5 is the OKS configuration system. This replaces the JSO
 
 The OKS repositories coredal, appdal, and oksconfgen replace the daqconf repositories. Jsonnet-based configuration generation is deprecated.
 
-OKS stores configuration data in XML "schema" and "database" files. See [this page](https://dune-daq-sw.readthedocs.io/en/latest/packages/dal/) for more details.
+OKS stores configuration data in XML "schema" and "database" files. See [this page](https://github.com/DUNE-DAQ/dal/blob/develop/docs/README.md) for more details.
