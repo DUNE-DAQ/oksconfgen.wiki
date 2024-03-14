@@ -1,4 +1,4 @@
-h1. Configuration
+# Configuration
 
 The driving feature of v5 is the OKS configuration system. This replaces the JSON and jsonnet-based configuration system with one based on the OKS system from ATLAS. This allows for more intelligence in configuration processing, including "SmartDaqApplications" which take module configurations and rules for generating connections and generate full application configurations.
 
