@@ -54,7 +54,7 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/oksconfgen.git
+
             if [ ${use_very_latest_dunedaq_code:-0} -eq 1 ]; then
                 git clone https://github.com/DUNE-DAQ/appdal.git -b develop
                 git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
