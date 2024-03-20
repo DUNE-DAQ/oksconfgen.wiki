@@ -34,7 +34,13 @@ Reference links:
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
-1. add the needed repositories to the /sourcecode area. 
+1. add the needed repositories to the /sourcecode area.
+   1. decide if you want the very latest code, or a more stable set of packages that has been verified to work.
+
+        Run this command to select the very latest code
+        ```
+        export use_very_latest_dunedaq_code=1
+        ```
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
@@ -48,6 +54,13 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
+            if [ ${use_very_latest_dunedaq_code:-0} -eq 1 ]; then
+                git clone https://github.com/DUNE-DAQ/appdal.git -b develop
+                git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
+                git clone https://github.com/DUNE-DAQ/coredal.git -b develop
+                git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+                git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+            fi
             cd ..
         fi
 
