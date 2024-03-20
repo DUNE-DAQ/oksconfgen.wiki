@@ -106,7 +106,11 @@ Reference links:
    * Since this is a pre-generated boot.json, it defaults to starting the Connectivity Service on port 15000.  
    * This configuration starts the ru-01, ru-02, ru-03, df-01, df-02, df-03, dfo-01, and ta-01 apps defined in the OKS database
    * The OKS "database" file is in `sourcecode/appdal/test/config` and contains the rest of the configuration information.
-   * You can test the SmartDaqApplication generation of modules and connections using `generate_modules_test test-session <app_name> sourcecode/appdal/test/config/test-session.data.xml`, where <app_name> is one of the defined SmartDaqApplications in the configuration
+   * You can test the SmartDaqApplication generation of modules and connections using
+     ```
+     listApps test-session sourcecode/appdal/test/config/test-session.data.xml
+     generate_modules_test test-session <app_name> sourcecode/appdal/test/config/test-session.data.xml # <app_name> is one of the apps listed by listApps
+     ```
 
 1. Since the timing packages are currently not available in the nightly build you must define the environment variable TIMING_SHARE to keep nanorc happy
    ```
