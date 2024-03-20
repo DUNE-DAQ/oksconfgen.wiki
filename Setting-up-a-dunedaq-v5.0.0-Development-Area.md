@@ -80,7 +80,11 @@ Reference links:
 
    ```
    mkdir test_config && cd test_config
-   ln -s ../sourcecode/appdal/test/boot.json
+   if [ -f ../sourcecode/appdal/test/boot.json ];then
+     ln -s ../sourcecode/appdal/test/boot.json
+   else
+     wget https://github.com/DUNE-DAQ/appdal/raw/develop/test/boot.json
+   fi
    cd ..
    ```
 
