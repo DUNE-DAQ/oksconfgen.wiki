@@ -55,8 +55,10 @@ Reference links:
         else
             # finally, do the repo clone(s)
 
+            # We always get appdal so that we can look at the configurations
+            git clone https://github.com/DUNE-DAQ/appdal.git -b develop
+
             if [ ${use_very_latest_dunedaq_code:-0} -eq 1 ]; then
-                git clone https://github.com/DUNE-DAQ/appdal.git -b develop
                 git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
                 git clone https://github.com/DUNE-DAQ/coredal.git -b develop
                 git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
