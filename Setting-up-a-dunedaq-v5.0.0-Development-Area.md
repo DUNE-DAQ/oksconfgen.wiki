@@ -1,5 +1,5 @@
 ## Setting up a dunedaq v5.0.0 Development Area
-20-Mar-2024 - Work in progress (the following steps have been verified to work)
+25-Mar-2024 - Work in progress (the following steps have been verified to work)
 (Thanks to Kurt for making a wonderful "getting started" template)
 
 
