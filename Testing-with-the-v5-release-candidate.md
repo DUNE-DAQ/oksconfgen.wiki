@@ -71,4 +71,4 @@ dbt-build
  1. You will be able to look at monitoring metrics and errors using grafana (v5 dashboards).
 
 ### Running the `listrev` example
-See the instructions from the [v5.0 development page](https://github.com/DUNE-DAQ/oksconfgen/wiki/Setting-up-a-dunedaq-v5.0.0-Development-Area/_edit#running-the-listrev-example)
+See the instructions from the [v5.0 development page](https://github.com/DUNE-DAQ/oksconfgen/wiki/Setting-up-a-dunedaq-v5.0.0-Development-Area#running-the-listrev-example)
