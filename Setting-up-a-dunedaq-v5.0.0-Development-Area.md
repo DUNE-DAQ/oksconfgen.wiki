@@ -137,7 +137,7 @@ Reference links:
   1. `dummy-readoutmap.data.xml` defines the "front ends" present in the configuration
   1. `ru-segment.data.xml` defines the readout applications (ru-01, ru-02, ru-03)
   1. `df-segment.data.xml` defines the dataflow applications (df-01, df-02, df-03 and dfo-01) and their module configurations _except_
-  1. `trigger-segment.data.xml` defines the trigger application (ta-01) and its module configurations
+  1. `trigger-segment.data.xml` defines the trigger applications (tc-maker-1, mlt and hsi-to-tc-app) and its module configurations
   1. `data-store-params.data.xml` defines the output file configuration for the dataflow apps
   1. `fsm.data.xml` defines the state machine and the supported transition commands
   1. `connections.data.xml` defines the Network and Queue connection rules used to generate appropriate endpoints in the SmartDaqApplications
@@ -145,7 +145,6 @@ Reference links:
 * These files are placed in the `install/appdal/share/test/config` directory upon build (via the `daq_install()` CMake command, based on their location in `appdal/test/config`), where OKS can find them
 * To create a new configuration, we are currently limited to copying files from an existing configuration, but tools are in development to generate the readout map from an existing one.
 * XML files can be edited manually or by running `spack load dbe;dbe_main -f /path/to/file`
-  * Note the the DBE editor will read/modify included files from the install directory, so they may have to be copied back to the source directory
 
 ### Running with CRP4 as example with real hardware
 1. Log into the EHN1 DAQ cluster.
