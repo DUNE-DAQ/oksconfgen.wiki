@@ -123,10 +123,6 @@ Reference links:
      generate_modules_test test-session <app_name> sourcecode/appdal/test/config/test-session.data.xml # <app_name> is one of the apps listed by listApps
      ```
 
-1. Since the timing packages are currently not available in the nightly build you must define the environment variable TIMING_SHARE to keep nanorc happy
-   ```
-   export TIMING_SHARE=disabled
-   ```
 1. `nanorc --partition-number <num> <config name> test-session boot conf wait 10 start_run <run number> wait 60 stop_run scrap terminate`
    * e.g. `nanorc --partition-number 2 test_config test-session boot conf wait 10 start_run 111 wait 60 stop_run scrap terminate`
    * or, you can simply invoke `nanorc --partition-number 2 test_config test-session` by itself and input the commands individually
@@ -229,6 +225,7 @@ Reference links:
                 "CONNECTION_SERVER": "localhost",
                 "DETCHANNELMAPS_SHARE": "getenv",
                 "DUNEDAQ_SHARE_PATH": "getenv",
+                "DUNEDAQ_DB_PATH": "getenv",
                 "INFO_SVC": "file://info_{APP_NAME}_{APP_PORT}.json",
                 "LD_LIBRARY_PATH": "getenv",
                 "PATH": "getenv",
