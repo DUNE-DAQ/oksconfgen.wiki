@@ -1,5 +1,5 @@
 ## Setting up a dunedaq v5.0.0 Development Area
-25-Mar-2024 - Work in progress (the following steps have been verified to work)
+29-Apr-2024 - Work in progress (the following steps have been verified to work)
 (Thanks to Kurt for making a wonderful "getting started" template)
 
 
@@ -30,7 +30,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -b candidate fddaq-v5.0.0-rc1-a9 <work_dir>
+      dbt-create -b candidate fddaq-v5.0.0-rc2-a9 <work_dir>
       # dbt-create -n NFD_DEV_240320_A9 <work_dir>  # NFD_DEV_240320_C8 for SL7/CS8
       cd <work_dir>
       ```
@@ -68,9 +68,9 @@ Reference links:
                 git clone https://github.com/DUNE-DAQ/trigger.git -b develop
                 git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b develop
             else
-                git clone https://github.com/DUNE-DAQ/appdal.git -b v1.0.0
-                git clone https://github.com/DUNE-DAQ/oksconfgen.git -b v1.0.0
-                git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v3.0.0
+                git clone https://github.com/DUNE-DAQ/appdal.git -b v1.1.0
+                git clone https://github.com/DUNE-DAQ/oksconfgen.git -b v1.2.0
+                git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v3.1.0
                
             fi
             cd ..
