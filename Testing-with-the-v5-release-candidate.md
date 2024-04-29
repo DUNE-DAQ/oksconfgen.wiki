@@ -72,3 +72,6 @@ dbt-build
 
 ### Running the `listrev` example
 See the instructions from the [v5.0 development page](https://github.com/DUNE-DAQ/oksconfgen/wiki/Setting-up-a-dunedaq-v5.0.0-Development-Area#running-the-listrev-example)
+
+### Running with `drunc` instead of `nanorc`
+See the separate [drunc Wiki page](https://github.com/DUNE-DAQ/drunc/wiki/Testing-the-OKS-configuration-(v5.0.0-and-later))
