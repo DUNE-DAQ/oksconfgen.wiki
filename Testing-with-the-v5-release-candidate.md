@@ -3,8 +3,8 @@
 ```
   source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
   setup_dbt latest
-  dbt-create -q -b candidate fddaq-v5.0.0-rc2-a9 fddaq-v5.0.0-rc2
-  cd fddaq-v5.0.0-rc2
+  dbt-create -q -b candidate fddaq-v5.0.0-rc3-a9 fddaq-v5.0.0-rc3
+  cd fddaq-v5.0.0-rc3
   source env.sh
 ```
 If you want to modify the test configurations from the appdal package, you will need to clone that in your sourcecode directory
