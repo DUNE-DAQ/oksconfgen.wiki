@@ -41,7 +41,7 @@ dbt-build
 1. `nanorc --partition-number <num> <config name> test-session boot conf wait 10 start_run <run number> wait 60 stop_run scrap terminate`
    * e.g. `nanorc --partition-number 2 test_config test-session boot conf wait 10 start_run 111 wait 60 stop_run scrap terminate`
    * or, you can simply invoke `nanorc --partition-number 2 test_config test-session` by itself and input the commands individually
-   * Note that the session name "test-session" refers to the OKS configuration database https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml
+   * Note that the session name "test-session" refers to the name of the Session object in the OKS configuration database. It is not just an arbitrary string as it was when using daqconf / JSON.
 
 ### The `test-session` Example Configuration (And setting up your own)
 
@@ -60,6 +60,7 @@ dbt-build
 * These files are placed in the `install/appdal/share/test/config` directory upon build (via the `daq_install()` CMake command, based on their location in `appdal/test/config`), where OKS can find them
 
 ### Running with CRP4 as example with real hardware
+ 1. Log into the EHN1 DAQ cluster and set up the release as above.
  1. Make a directory for the config and copy the test/test-crp4/boot.json from the appdal package or download it from github.
    ```
    mkdir test-crp4
@@ -69,7 +70,7 @@ dbt-build
    source ~np04daq/bin/web_proxy.sh -u
    cd ..
   ```
- 2. Launch nanorc using the command: `nanorc ./test-crp4 crp4-oks-session`
+ 3. Launch nanorc using the command: `nanorc ./test-crp4 crp4-oks-session`
  1. You will be able to look at monitoring metrics and errors using grafana (v5 dashboards).
 
 ### Running the `listrev` example
