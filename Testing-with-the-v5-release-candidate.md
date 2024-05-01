@@ -3,8 +3,8 @@
 ```
   source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
   setup_dbt latest
-  dbt-create -q -b candidate fddaq-v5.0.0-rc3-a9 fddaq-v5.0.0-rc3
-  cd fddaq-v5.0.0-rc3
+  dbt-create -q -b candidate fddaq-v5.0.0-rc4-a9 fddaq-v5.0.0-rc4
+  cd fddaq-v5.0.0-rc4
   source env.sh
 ```
 If you want to modify the test configurations from the appdal package, you will need to clone that in your sourcecode directory
@@ -64,7 +64,9 @@ dbt-build
    ```
    mkdir test-crp4
    cd test-crp4
+   source ~np04daq/bin/web_proxy.sh
    wget https://github.com/DUNE-DAQ/appdal/raw/develop/test/test-crp4/boot.json
+   source ~np04daq/bin/web_proxy.sh -u
    cd ..
   ```
  2. Launch nanorc using the command: `nanorc ./test-crp4 crp4-oks-session`
