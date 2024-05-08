@@ -30,7 +30,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -b candidate fddaq-v5.0.0-a9 <work_dir>
+      dbt-create fddaq-v5.0.0-a9 <work_dir>
       # dbt-create -n NFD_DEV_240320_A9 <work_dir>  # NFD_DEV_240320_C8 for SL7/CS8
       cd <work_dir>
       ```
