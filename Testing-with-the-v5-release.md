@@ -27,6 +27,8 @@ dbt-build
    mkdir test_config && cd test_config
    if [ -f ../sourcecode/appdal/test/boot.json ];then
      ln -s ../sourcecode/appdal/test/boot.json
+   elif [ -f $DBT_AREA_ROOT/sourcecode/appdal/test/boot.json ];then
+     ln -s $DBT_AREA_ROOT/sourcecode/appdal/test/boot.json
    else
      wget https://github.com/DUNE-DAQ/appdal/raw/develop/test/boot.json
    fi
